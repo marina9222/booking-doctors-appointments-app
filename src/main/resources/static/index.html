@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Book an appointment | Meadow Lane Surgery</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap brand">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <span>Meadow Lane Surgery</span>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="intro" aria-labelledby="page-title">
+            <h1 id="page-title">Book an appointment</h1>
+            <p>Choose an appointment type and time. This service is for patients registered with Meadow Lane Surgery.</p>
+        </section>
+
+        <div class="layout">
+            <section class="card" id="appointment-options" aria-label="Appointment options">
+                <fieldset>
+                    <legend>Appointment type</legend>
+                    <div class="choices">
+                        <label class="choice"><input type="radio" name="appointment-type" value="GP appointment" checked> GP appointment</label>
+                        <label class="choice"><input type="radio" name="appointment-type" value="Nurse appointment"> Nurse appointment</label>
+                    </div>
+                </fieldset>
+
+                <fieldset aria-describedby="sample-times">
+                    <legend>Appointment time</legend>
+                    <p class="sample" id="sample-times">Example availability · Monday 14 December</p>
+                    <div class="choices times">
+                        <label class="choice"><input type="radio" name="appointment-time" value="09:00"> 09:00</label>
+                        <label class="choice"><input type="radio" name="appointment-time" value="10:30"> 10:30</label>
+                        <label class="choice"><input type="radio" name="appointment-time" value="14:00"> 14:00</label>
+                    </div>
+                </fieldset>
+            </section>
+
+            <aside class="card summary" aria-labelledby="summary-title">
+                <h2 id="summary-title">Your selection</h2>
+                <dl aria-live="polite" aria-atomic="true">
+                    <div>
+                        <dt>Appointment type</dt>
+                        <dd id="selected-type">GP appointment</dd>
+                    </div>
+                    <div>
+                        <dt>Time</dt>
+                        <dd id="selected-time">Choose a time</dd>
+                    </div>
+                </dl>
+                <p class="preview-note">Demo only. Bookings are disabled.</p>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>
