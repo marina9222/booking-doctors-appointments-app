@@ -9,9 +9,12 @@ function updateSummary() {
     const appointmentTime = options.querySelector('[name="appointment-time"]:checked');
 
     selectedType.textContent = appointmentType
-    ? appointmentType.value
-    : 'Choose an appointment type';
-    selectedTime.textContent = appointmentTime ? appointmentTime.dataset.time : 'Choose a time';
+        ? appointmentType.value
+        : 'Choose an appointment type';
+
+    selectedTime.textContent = appointmentTime
+        ? appointmentTime.dataset.time
+        : 'Choose a time';
 }
 
 async function loadTimes() {
@@ -33,9 +36,10 @@ async function loadTimes() {
             const input = document.createElement('input');
             input.type = 'radio';
             input.name = 'appointment-time';
-            input.value = slot.id; // Use the slot ID as the value
-            input.dataset.time = slot.time; // Store the time in a data attribute
-            label.append(input, `${slot.time}`);
+            input.value = slot.id;
+            input.dataset.time = slot.time;
+
+            label.append(input, ` ${slot.time}`);
             choices.append(label);
         }
 
@@ -44,8 +48,6 @@ async function loadTimes() {
         status.textContent = 'Could not load appointment times. Refresh to try again.';
     }
 }
-
-
 
 async function bookAppointment() {
     const selectedSlot = options.querySelector('[name="appointment-time"]:checked');
@@ -60,9 +62,19 @@ async function bookAppointment() {
     bookingStatus.textContent = 'Booking your appointment…';
 
     try {
+        const tokenResponse = await fetch('/api/csrf');
+        if (!tokenResponse.ok) {
+            throw new Error('Could not load the security token');
+        }
+
+        const csrf = await tokenResponse.json();
+
         const response = await fetch('/api/bookings', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                [csrf.headerName]: csrf.token
+            },
             body: JSON.stringify({ slotId })
         });
 
@@ -89,4 +101,3 @@ bookButton.addEventListener('click', bookAppointment);
 
 updateSummary();
 loadTimes();
-
