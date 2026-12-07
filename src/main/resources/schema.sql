@@ -10,3 +10,9 @@ CREATE TABLE IF NOT EXISTS patients (
     full_name TEXT NOT NULL,
     email TEXT NOT NULL UNIQUE
 );
+
+CREATE TABLE IF NOT EXISTS bookings (
+    slot_id INTEGER PRIMARY KEY REFERENCES appointment_slots(id),
+    patient_id BIGINT NOT NULL REFERENCES patients(id),
+    booked_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
