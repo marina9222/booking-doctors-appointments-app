@@ -6,8 +6,7 @@ function updateSummary() {
     const appointmentType = options.querySelector('[name="appointment-type"]:checked');
     const appointmentTime = options.querySelector('[name="appointment-time"]:checked');
 
-    selectedType.textContent = appointmentType.value;
-    selectedTime.textContent = appointmentTime ? appointmentTime.value : 'Choose a time';
+    selectedTime.textContent = appointmentTime ? appointmentTime.dataset.time : 'Choose a time';
 }
 
 async function loadTimes() {
@@ -22,17 +21,16 @@ async function loadTimes() {
 
         const slots = await response.json();
 
-        for (const time of slots) {
+        for (const slot of slots) {
             const label = document.createElement('label');
             label.className = 'choice';
 
             const input = document.createElement('input');
             input.type = 'radio';
             input.name = 'appointment-time';
-            input.value = time;
-
-            label.append(input, ` ${time}`);
-            choices.append(label);
+            input.value = slot.id; // Use the slot ID as the value
+            input.dataset.time = slot.time; // Store the time in a data attribute
+            label.append(input, `${slot.time}`);
         }
 
         status.textContent = slots.length === 0 ? 'No times available.' : '';
