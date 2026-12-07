@@ -35,11 +35,8 @@
                 <fieldset aria-describedby="sample-times">
                     <legend>Appointment time</legend>
                     <p class="sample" id="sample-times">Example availability · Monday 14 December</p>
-                    <div class="choices times">
-                        <label class="choice"><input type="radio" name="appointment-time" value="09:00"> 09:00</label>
-                        <label class="choice"><input type="radio" name="appointment-time" value="10:30"> 10:30</label>
-                        <label class="choice"><input type="radio" name="appointment-time" value="14:00"> 14:00</label>
-                    </div>
+                   <div class="choices times" id="time-choices"></div>
+                    <p id="time-status" role="status">Loading times…</p>
                 </fieldset>
             </section>
 
