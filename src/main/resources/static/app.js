@@ -31,6 +31,7 @@ async function loadTimes() {
             input.value = slot.id; // Use the slot ID as the value
             input.dataset.time = slot.time; // Store the time in a data attribute
             label.append(input, `${slot.time}`);
+            choices.append(label);
         }
 
         status.textContent = slots.length === 0 ? 'No times available.' : '';
